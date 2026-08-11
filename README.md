@@ -1,12 +1,20 @@
 # Markdown Converter
 
-A local, product-neutral Agent Skill for converting Markdown, documents, structured data, images, and PDFs. It works with Codex, Claude Code, and other agents that support the open Agent Skills format.
+Convert PDF to Markdown—including scanned PDFs with local OCR—plus DOCX, XLSX, PPTX, HTML, CSV, JSON, XML, and TXT. Then turn editable Markdown into searchable PDF, Office, ebook, publishing, data, text, or image files. This product-neutral Agent Skill works with Codex, Claude Code, and other agents that support the open Agent Skills format.
 
 - Runs locally with Node.js 20 or newer.
 - Does not call a website or conversion API.
 - Reads text PDFs and performs local OCR on image-only scanned PDF pages.
 - Creates searchable, selectable text PDFs instead of page screenshots.
 - Adds no logo, watermark, attribution, or promotional footer to generated files.
+
+## Why use this Skill?
+
+- **Both directions:** it reads common documents into editable Markdown and exports Markdown to 23 targets.
+- **Scanned PDF support:** bundled OCR handles printed English, Spanish, German, Japanese, and Simplified Chinese without uploading the document.
+- **No setup during a task:** the conversion runtime, OCR worker, language data, fonts, and artifact verifier are included.
+- **Artifact checks:** generated PDF, Office, ebook, text, data, and image files are verified as real and non-empty before completion.
+- **Private output:** conversion stays local and generated files contain no watermark or promotional branding.
 
 ## Install
 

@@ -1,6 +1,6 @@
 ---
 name: markdown-converter
-description: Convert files locally between Markdown and common document, data, publishing, image, and PDF formats. Use when Codex or Claude must read PDF (including local OCR for scanned raster pages), DOCX, XLSX, PPTX, HTML, CSV, JSON, XML, TXT, or Markdown; create searchable text PDF, DOCX, XLSX, PPTX, EPUB, HTML, PNG, JPG, Card, CSV, JSON, LaTeX, AsciiDoc, RTF, RST, slides, Notion Markdown, Confluence Wiki Markup, WeChat HTML, or a Markdown mind-map model; format Markdown; or verify that an artifact is real and non-empty.
+description: Convert PDF to Markdown, including scanned PDFs with bundled local OCR; convert DOCX, XLSX, PPTX, HTML, CSV, JSON, XML, and TXT to editable Markdown; and convert Markdown to searchable PDF, Office, ebook, publishing, data, text, and image formats. Use when Codex or Claude needs a private, network-free document converter, Markdown formatter, or verified non-empty output without installing conversion dependencies or adding watermarks.
 ---
 
 # Markdown Converter
