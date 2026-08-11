@@ -1,0 +1,6 @@
+* text=auto
+*.gz binary
+*.otf binary
+*.wasm binary
+*.afm binary
+*.icc binary

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Markdown Converter"
+  short_description: "Convert Markdown, documents, images, and PDF locally"
+  default_prompt: "Use $markdown-converter to convert this file locally to the requested format and verify the output."

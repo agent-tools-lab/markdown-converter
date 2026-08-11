@@ -1,0 +1,49 @@
+name: Validate Skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check Skill metadata and capabilities
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          skill = Path("skills/markdown-converter/SKILL.md").read_text()
+          assert skill.startswith("---\nname: markdown-converter\n")
+          assert "description:" in skill.split("---", 2)[1]
+          assert "[TODO" not in skill
+          PY
+          node skills/markdown-converter/scripts/runtime/convert.mjs --capabilities > /tmp/capabilities.json
+          node -e 'const c=require("/tmp/capabilities.json"); if(!c.local || c.network || c.inputs.length!==10 || c.outputs.length!==23) process.exit(1)'
+      - name: Convert and verify representative artifacts
+        run: |
+          mkdir -p /tmp/markdown-converter-smoke
+          printf '# Smoke test\n\nHello **Markdown**.\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n' > /tmp/markdown-converter-smoke/input.md
+          CLI=skills/markdown-converter/scripts/runtime/convert.mjs
+          VERIFY=skills/markdown-converter/scripts/verify_output.py
+          node "$CLI" /tmp/markdown-converter-smoke/input.md --to html -o /tmp/markdown-converter-smoke/output.html
+          node "$CLI" /tmp/markdown-converter-smoke/input.md --to docx -o /tmp/markdown-converter-smoke/output.docx
+          node "$CLI" /tmp/markdown-converter-smoke/input.md --to pdf -o /tmp/markdown-converter-smoke/output.pdf
+          node "$CLI" /tmp/markdown-converter-smoke/input.md --to png -o /tmp/markdown-converter-smoke/output.png
+          python3 "$VERIFY" /tmp/markdown-converter-smoke/output.html --format html
+          python3 "$VERIFY" /tmp/markdown-converter-smoke/output.docx --format docx
+          python3 "$VERIFY" /tmp/markdown-converter-smoke/output.pdf --format pdf
+          python3 "$VERIFY" /tmp/markdown-converter-smoke/output.png --format png
+          ! grep -Eiq 'ilovemd|powered by' /tmp/markdown-converter-smoke/output.html
